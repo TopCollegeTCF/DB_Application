@@ -1,0 +1,185 @@
+<?xml version="1.0" ?>
+<mxfile host="app.diagrams.net" modified="2026-12-09T10:40:00.000Z" agent="ChatGPT" version="24.7.17" type="device">
+  <diagram id="academy-er" name="ER диаграмма">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1600" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;hr&gt;PK id&#10;username&#10;user_email&#10;user_class" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="50" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="positions" value="&lt;b&gt;positions&lt;/b&gt;&lt;hr&gt;PK id&#10;name / title&#10;описание" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="50" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="teachers" value="&lt;b&gt;teachers&lt;/b&gt;&lt;hr&gt;PK id&#10;FK user_id&#10;FK position_id&#10;first_name, last_name&#10;phone, hire_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="50" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="specialties" value="&lt;b&gt;specialties&lt;/b&gt;&lt;hr&gt;PK id&#10;name, code, title&#10;description" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="270" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="courses" value="&lt;b&gt;courses&lt;/b&gt;&lt;hr&gt;PK id&#10;FK specialty_id&#10;title, description&#10;duration_weeks" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="270" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="groups" value="&lt;b&gt;groups&lt;/b&gt;&lt;hr&gt;PK id&#10;FK specialty_id&#10;FK curator_id → teachers&#10;name, year" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="270" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="students" value="&lt;b&gt;students&lt;/b&gt;&lt;hr&gt;PK id&#10;FK user_id&#10;FK group_id&#10;first_name, last_name&#10;birth_date, status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="270" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="parents" value="&lt;b&gt;parents&lt;/b&gt;&lt;hr&gt;PK id&#10;FK user_id&#10;first_name, last_name&#10;phone, email" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1050" y="270" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="student_parents" value="&lt;b&gt;student_parents&lt;/b&gt;&lt;hr&gt;PK id&#10;FK student_id&#10;FK parent_id&#10;relation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1300" y="270" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="subjects" value="&lt;b&gt;subjects&lt;/b&gt;&lt;hr&gt;PK id&#10;FK course_id&#10;title, hours" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="500" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="curricula" value="&lt;b&gt;curricula&lt;/b&gt;&lt;hr&gt;PK id&#10;FK course_id&#10;FK subject_id&#10;semester, hours" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="500" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="classrooms" value="&lt;b&gt;classrooms / audiences&lt;/b&gt;&lt;hr&gt;PK id&#10;number, building&#10;floor, capacity, type&#10;equipment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="500" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="lessons" value="&lt;b&gt;lessons&lt;/b&gt;&lt;hr&gt;PK id&#10;FK group_id&#10;FK subject_id&#10;FK teacher_id&#10;FK classroom_id, course_id&#10;title, type, duration" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="500" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="schedule" value="&lt;b&gt;schedule&lt;/b&gt;&lt;hr&gt;PK id&#10;FK lesson_id&#10;FK classroom_id&#10;weekday, start_time&#10;end_time" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1050" y="500" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="attendance" value="&lt;b&gt;attendance&lt;/b&gt;&lt;hr&gt;PK id&#10;FK student_id&#10;FK lesson_id&#10;status, marked_at" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1300" y="500" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="grades" value="&lt;b&gt;grades&lt;/b&gt;&lt;hr&gt;PK id&#10;FK student_id&#10;FK lesson_id&#10;grade, graded_at&#10;comment" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="730" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="homework" value="&lt;b&gt;homework&lt;/b&gt;&lt;hr&gt;PK id&#10;FK lesson_id&#10;title, description&#10;due_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="730" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="homework_submissions" value="&lt;b&gt;homework_submissions&lt;/b&gt;&lt;hr&gt;FK homework_id&#10;FK student_id&#10;submitted_at, file_url&#10;status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="730" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="exams" value="&lt;b&gt;exams&lt;/b&gt;&lt;hr&gt;PK id&#10;FK subject_id&#10;FK group_id&#10;exam_date" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="800" y="730" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="exam_results" value="&lt;b&gt;exam_results&lt;/b&gt;&lt;hr&gt;PK id&#10;FK exam_id&#10;FK student_id&#10;score, passed" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1050" y="730" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="payments" value="&lt;b&gt;payments&lt;/b&gt;&lt;hr&gt;(SQL-файл отсутствует)&#10;FK student_id&#10;amount, paid_at, status, method" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="1300" y="730" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="staff_attendance" value="&lt;b&gt;staff_attendance&lt;/b&gt;&lt;hr&gt;(SQL-файл отсутствует)&#10;FK teacher_id&#10;date, status" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="50" y="930" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="announcements" value="&lt;b&gt;announcements&lt;/b&gt;&lt;hr&gt;(SQL-файл отсутствует)&#10;FK author_id → users&#10;title, body, published_at&#10;audience" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#e1f5fe;strokeColor=#0288d1;fontSize=12;align=left;verticalAlign=top;spacing=8;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="300" y="930" width="205" height="145"/>
+        </mxCell>
+        <mxCell id="100" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="teachers" target="users">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="101" value="position_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="teachers" target="positions">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="102" value="specialty_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="groups" target="specialties">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="103" value="curator_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="groups" target="teachers">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="104" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="students" target="users">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="105" value="group_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="students" target="groups">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="106" value="user_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="parents" target="users">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="107" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="student_parents" target="students">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="108" value="parent_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="student_parents" target="parents">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="109" value="specialty_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="courses" target="specialties">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="110" value="course_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="subjects" target="courses">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="111" value="course_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="curricula" target="courses">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="112" value="subject_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="curricula" target="subjects">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="113" value="group_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="lessons" target="groups">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="114" value="subject_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="lessons" target="subjects">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="115" value="teacher_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="lessons" target="teachers">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="116" value="classroom_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="lessons" target="classrooms">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="117" value="course_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="lessons" target="courses">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="118" value="lesson_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="schedule" target="lessons">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="119" value="classroom_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="schedule" target="classrooms">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="120" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="attendance" target="students">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="121" value="lesson_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="attendance" target="lessons">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="122" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="grades" target="students">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="123" value="lesson_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="grades" target="lessons">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="124" value="lesson_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="homework" target="lessons">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="125" value="homework_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="homework_submissions" target="homework">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="126" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="homework_submissions" target="students">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="127" value="subject_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="exams" target="subjects">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="128" value="group_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="exams" target="groups">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="129" value="exam_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="exam_results" target="exams">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="130" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="exam_results" target="students">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="131" value="student_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="payments" target="students">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="132" value="teacher_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="staff_attendance" target="teachers">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="133" value="author_id" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#64748b;fontSize=10;endArrow=block;endFill=1;" edge="1" parent="1" source="announcements" target="users">
+          <mxGeometry as="geometry" relative="1"/>
+        </mxCell>
+        <mxCell id="note" value="&lt;b&gt;Важно: схема собрана по SQL и README репозитория&lt;/b&gt;&lt;br&gt;В проекте встречаются несовпадения названий PK/FK и несколько разных вариантов schedule. Например homework_submissions ссылается на homework(homework_id), хотя homework.sql объявляет id; lessons.sql использует lesson_id/group_id, а другие таблицы — id. Для окончательной миграции связи нужно привести к единому варианту. courses, positions, payments, staff_attendance и announcements представлены по README, так как их SQL отсутствует." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;fontSize=12;align=left;spacing=10;" vertex="1" parent="1">
+          <mxGeometry as="geometry" x="550" y="930" width="955" height="145"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
