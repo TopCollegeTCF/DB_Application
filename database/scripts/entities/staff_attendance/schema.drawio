@@ -1,0 +1,25 @@
+<mxfile host="app.diagrams.net">
+  <diagram name="staff_attendance" id="sa1">
+    <mxGraphModel dx="1000" dy="600" grid="1" gridSize="10" page="1" pageWidth="1100" pageHeight="600">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="users" value="&lt;b&gt;users&lt;/b&gt;&lt;hr&gt;user_id PK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="80" y="60" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="positions" value="&lt;b&gt;positions&lt;/b&gt;&lt;hr&gt;position_id PK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1"><mxGeometry x="80" y="200" width="160" height="60" as="geometry"/></mxCell>
+        <mxCell id="teachers" value="&lt;b&gt;teachers&lt;/b&gt;&lt;hr&gt;id PK&lt;br&gt;user_id FK&lt;br&gt;position_id FK" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1"><mxGeometry x="380" y="110" width="180" height="100" as="geometry"/></mxCell>
+        <mxCell id="staff_attendance" value="&lt;b&gt;staff_attendance&lt;/b&gt;&lt;hr&gt;id PK&lt;br&gt;teacher_id FK&lt;br&gt;date&lt;br&gt;status&lt;br&gt;UNIQUE(teacher_id, date)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1"><mxGeometry x="700" y="95" width="220" height="130" as="geometry"/></mxCell>
+
+        <mxCell id="fk1" value="FK teacher_id (N:1)" style="endArrow=ERmany;startArrow=ERone;endFill=0;html=1;strokeWidth=2;" edge="1" parent="1" source="teachers" target="staff_attendance"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="fk2" value="FK user_id (N:1)" style="endArrow=ERmany;startArrow=ERone;html=1;strokeWidth=2;" edge="1" parent="1" source="users" target="teachers"><mxGeometry relative="1" as="geometry"/></mxCell>
+        <mxCell id="fk3" value="FK position_id (N:1)" style="endArrow=ERmany;startArrow=ERone;html=1;strokeWidth=2;" edge="1" parent="1" source="positions" target="teachers"><mxGeometry relative="1" as="geometry"/></mxCell>
+
+        <mxCell id="o1" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="25" width="30" height="30" as="geometry"/></mxCell>
+        <mxCell id="o1b" value="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="40" y="165" width="30" height="30" as="geometry"/></mxCell>
+        <mxCell id="o2" value="2" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="340" y="75" width="30" height="30" as="geometry"/></mxCell>
+        <mxCell id="o3" value="3" style="ellipse;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" vertex="1" parent="1"><mxGeometry x="660" y="60" width="30" height="30" as="geometry"/></mxCell>
+
+        <mxCell id="note" value="Порядок создания: 1 (users, positions) → 2 (teachers) → 3 (staff_attendance). Стрелки FK: от дочерней таблицы к родительской." style="text;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="80" y="340" width="840" height="40" as="geometry"/></mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
