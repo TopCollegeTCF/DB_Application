@@ -7,5 +7,4 @@ create table student_parents(
 	CONSTRAINT student_id FOREIGN KEY (student_id) REFERENCES student (id) ON UPDATE CASCADE, 
 	CONSTRAINT parent_id FOREIGN KEY (parent_id) REFERENCES parents (id) ON DELETE CASCADE
 ); 
-
-comment = 'связь студент-родитель';
+comment ='связь студент-родитель';
