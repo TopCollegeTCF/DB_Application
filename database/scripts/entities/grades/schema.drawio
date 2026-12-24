@@ -1,0 +1,37 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="grades-er-sprint1" name="ER: grades">
+    <mxGraphModel dx="1343" dy="854" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1169" pageHeight="826" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="t" parent="1" style="text;html=1;fontSize=18;fontStyle=1;align=left;verticalAlign=middle;" value="&lt;b&gt;ER-диаграмма: grades&lt;/b&gt; — Цифровая Академия, спринт 1, задание 2" vertex="1">
+          <mxGeometry height="30" width="900" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="students" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacing=10;fontSize=12" value="&lt;b&gt;students&lt;/b&gt;&lt;br&gt;&lt;i&gt;Создаётся 1-м (справочник, без FK на grades)&lt;/i&gt;&lt;hr/&gt;student_id (PK)&lt;br&gt;first_name&lt;br&gt;last_name&lt;br&gt;group_id&lt;br&gt;enrollment_year" vertex="1">
+          <mxGeometry height="170" width="260" x="60" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="lessons" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;align=left;verticalAlign=top;spacing=10;fontSize=12" value="&lt;b&gt;lessons&lt;/b&gt;&lt;br&gt;&lt;i&gt;Создаётся 2-м (справочник, без FK на grades)&lt;/i&gt;&lt;hr/&gt;lesson_id (PK)&lt;br&gt;… (остальные поля — у автора таблицы lessons)" vertex="1">
+          <mxGeometry height="140" width="260" x="60" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="grades" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;verticalAlign=top;spacing=10;fontSize=12" value="&lt;b&gt;grades&lt;/b&gt;&lt;br&gt;&lt;i&gt;Создаётся 3-й (зависимая, два FK)&lt;/i&gt;&lt;hr/&gt;id (PK)&lt;br&gt;student_id (FK → students)&lt;br&gt;lesson_id (FK → lessons)&lt;br&gt;grade&lt;br&gt;graded_at&lt;br&gt;comment" vertex="1">
+          <mxGeometry height="220" width="300" x="600" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="b1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#82b366;strokeColor=none;fontColor=#FFFFFF;fontSize=16;fontStyle=1" value="1" vertex="1">
+          <mxGeometry height="36" width="36" x="330" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="b2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#82b366;strokeColor=none;fontColor=#FFFFFF;fontSize=16;fontStyle=1" value="2" vertex="1">
+          <mxGeometry height="36" width="36" x="330" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="b3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#6c8ebf;strokeColor=none;fontColor=#FFFFFF;fontSize=16;fontStyle=1" value="3" vertex="1">
+          <mxGeometry height="36" width="36" x="540" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="fk1" edge="1" parent="1" source="grades" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.25;entryX=1;entryY=0.5;" target="students" value="FK: student_id → students.student_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="fk2" edge="1" parent="1" source="grades" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#6c8ebf;strokeWidth=2;fontSize=11;labelBackgroundColor=#ffffff;exitX=0;exitY=0.75;entryX=1;entryY=0.5;" target="lessons" value="FK: lesson_id → lessons.lesson_id">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
